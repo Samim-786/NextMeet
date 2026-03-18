@@ -1,7 +1,7 @@
 // next.config.js
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Allow cross-origin requests during development
+  // FIX: Merged both duplicate headers() into one + replaced webpack with turbopack
   async headers() {
     return [
       {
@@ -12,29 +12,20 @@ const nextConfig = {
           { key: "Access-Control-Allow-Headers", value: "Content-Type, Authorization" },
         ],
       },
-    ];
-  },
-
-  // Allow media devices (camera/mic) in iframes
-  async headers() {
-    return [
       {
         source: "/:path*",
         headers: [
-          { key: "Permissions-Policy", value: "camera=*, microphone=*, display-capture=*" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=*, microphone=*, display-capture=*",
+          },
         ],
       },
     ];
   },
 
-  // Ignore build errors from socket.io (optional)
-  webpack: (config) => {
-    config.externals.push({
-      "utf-8-validate": "commonjs utf-8-validate",
-      bufferutil: "commonjs bufferutil",
-    });
-    return config;
-  },
+  // Replaces the webpack externals config — not needed with Turbopack
+  turbopack: {},
 };
 
 module.exports = nextConfig;
