@@ -1,0 +1,66 @@
+campusconnect/
+├── app/
+│   ├── (auth)/
+│   │   ├── login/page.jsx
+│   │   └── register/page.jsx
+│   ├── (dashboard)/
+│   │   ├── layout.jsx
+│   │   ├── dashboard/page.jsx
+│   │   ├── events/page.jsx
+│   │   ├── events/new/page.jsx
+│   │   └── drives/page.jsx
+│   ├── room/[roomId]/page.jsx
+│   ├── api/
+│   │   ├── auth/[...nextauth]/route.js
+│   │   ├── events/route.js
+│   │   ├── events/[id]/route.js
+│   │   ├── rooms/route.js
+│   │   ├── drives/route.js
+│   │   └── socket/route.js
+│   ├── globals.css
+│   ├── layout.jsx
+│   └── page.jsx                  ← Landing page
+│
+├── components/
+│   ├── ui/
+│   │   ├── Button.jsx
+│   │   ├── Modal.jsx
+│   │   └── Badge.jsx
+│   ├── meeting/
+│   │   ├── VideoGrid.jsx
+│   │   ├── VideoTile.jsx
+│   │   ├── Controls.jsx
+│   │   ├── Chat.jsx
+│   │   └── ScreenShare.jsx
+│   ├── dashboard/
+│   │   ├── EventCard.jsx
+│   │   ├── CalendarView.jsx
+│   │   └── StatsBar.jsx
+│   └── layout/
+│       ├── Navbar.jsx
+│       └── Sidebar.jsx
+│
+├── lib/
+│   ├── mongodb.js
+│   ├── webrtc.js               ← WebRTC peer connection logic
+│   ├── socket.js               ← Socket.io client
+│   └── email.js
+│
+├── models/
+│   ├── User.js
+│   ├── Event.js
+│   ├── Room.js
+│   └── Drive.js
+│
+├── hooks/
+│   ├── useWebRTC.js            ← Core WebRTC hook
+│   ├── useSocket.js
+│   └── useMedia.js
+│
+├── store/
+│   └── meetingStore.js         ← Zustand store
+│
+├── server.js                   ← Custom Next.js server with Socket.io
+├── .env.local
+├── next.config.js
+└── package.json
